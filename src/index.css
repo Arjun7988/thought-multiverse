@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #030712;
+    color: #f9fafb;
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Brain loading animation */
+@keyframes brain-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.97); }
+  50%       { opacity: 1;   transform: scale(1.03); }
+}
+@keyframes orbit {
+  from { transform: rotate(0deg)   translateX(48px) rotate(0deg);    }
+  to   { transform: rotate(360deg) translateX(48px) rotate(-360deg); }
+}
+@keyframes orbit2 {
+  from { transform: rotate(120deg) translateX(48px) rotate(-120deg); }
+  to   { transform: rotate(480deg) translateX(48px) rotate(-480deg); }
+}
+@keyframes orbit3 {
+  from { transform: rotate(240deg) translateX(48px) rotate(-240deg); }
+  to   { transform: rotate(600deg) translateX(48px) rotate(-600deg); }
+}
+.brain-pulse { animation: brain-pulse 2.2s ease-in-out infinite; }
+.orbit-dot-1 { animation: orbit  2.8s linear infinite; }
+.orbit-dot-2 { animation: orbit2 2.8s linear infinite; }
+.orbit-dot-3 { animation: orbit3 2.8s linear infinite; }
+
+/* Wormhole tunnel rings — collapse inward */
+@keyframes wormhole-collapse {
+  0%   { transform: scale(1);   opacity: 0.85; }
+  100% { transform: scale(0.0); opacity: 0;    }
+}
+/* Emergence rings — expand outward */
+@keyframes wormhole-expand {
+  0%   { transform: scale(0.0); opacity: 0;    }
+  60%  { opacity: 0.7; }
+  100% { transform: scale(1.8); opacity: 0;    }
+}
+.wormhole-ring-collapse { animation: wormhole-collapse 0.55s ease-in forwards; }
+.wormhole-ring-expand   { animation: wormhole-expand   0.7s  ease-out forwards; }
+
+/* Gravitational vignette */
+@keyframes vignette-pulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.7; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track  { background: #111827; }
+::-webkit-scrollbar-thumb  { background: #374151; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4b5563; }
